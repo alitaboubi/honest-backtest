@@ -71,6 +71,12 @@ strategy should pass about 5 % of the time or less; the simulation is accurate t
 The last row is the price. After 50 tries, four years of daily data are not enough to recognise a strategy that really
 works. The way out is fewer tries and more data, not a softer test.
 
+## On real data
+
+[A famous moving-average rule on 98 years of US stock returns](examples/MOVING_AVERAGES.md): ten published versions,
+tested before and after they were published, with the rules written before the first run. It passes before and narrowly
+fails after. The run also exposed a weakness in the placebo test, which is explained there.
+
 ## What it does not do
 
 - It cannot know how many variants you tried. You have to count them, including the ones you deleted.
@@ -78,6 +84,8 @@ works. The way out is fewer tries and more data, not a softer test.
   stricter than it needs to be.
 - `lookahead_check` reads the signal function only. It cannot see a leak already in the data (delisted companies left
   out, figures revised later) or a trade made on the same bar that produced the signal.
+- `placebo_test` is too strict when `min_shift` is shorter than the time your signal looks back: some copies then trade
+  on their own future.
 - The deflated Sharpe ratio assumes returns that do not depend on the previous ones. Overlapping holding periods make
   it too generous.
 - Passing all three is a reason to keep testing, not a reason to trade. This is not investment advice.

@@ -127,6 +127,9 @@ def placebo_test(
 
     The pass mark is ``alpha / n_trials``. When there are too few placebos to reach that mark at all, the verdict is
     "inconclusive" instead of "fail".
+
+    Set ``min_shift`` above the number of periods your signal looks back. A copy moved earlier by less than that trades
+    on prices from its own future, so it can beat an honest strategy and make it fail.
     """
     p, r = _series(position, "position"), _series(returns, "returns")
     real = sharpe(strategy_returns(p, r, cost))
